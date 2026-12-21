@@ -1,4 +1,3 @@
-from urllib import response
 from dotenv import load_dotenv
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain.agents import create_agent
@@ -30,6 +29,10 @@ async def main():
                     "run",
                     "weather.py",
                 ],
+            },
+            "stocks": {
+                "transport": "http",
+                "url": "http://127.0.0.1:8000/mcp",
             },
         }
     )
